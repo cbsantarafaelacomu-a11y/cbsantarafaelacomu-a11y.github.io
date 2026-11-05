@@ -21,19 +21,21 @@ html {
   min-height: 100%;
   margin: 0;
   overflow-x: hidden;
-  background: var(--vino);
+  background: var(--vino-profundo);
+  overscroll-behavior-y: none;
 }
 
 body {
   position: relative;
   isolation: isolate;
   width: 100%;
-  min-height: 100vh;
+  min-height: 100%;
   margin: 0;
-  background: var(--vino);
+  background: transparent;
   color: var(--crema);
   font-family: 'DM Sans', sans-serif;
   line-height: 1.5;
+  overscroll-behavior-y: none;
 }
 
 /* =========================================
@@ -43,28 +45,29 @@ body {
   position: fixed;
   z-index: -2;
   top: 0;
+  bottom: 0;
   left: 0;
+  right: 0;
   width: 100%;
   height: 100%;
-  height: 100dvh;
   background-image: url("virgencita calle.jpg");
   background-position: center 30%;
   background-size: cover;
+  background-repeat: no-repeat;
   pointer-events: none;
   transform: translate3d(0, 0, 0);
   -webkit-transform: translate3d(0, 0, 0);
-  will-change: transform;
 }
 
 .velo {
   position: fixed;
   z-index: -1;
   top: 0;
+  bottom: 0;
   left: 0;
+  right: 0;
   width: 100%;
   height: 100%;
-  height: 100dvh;
-  /* Degradé aligerado para visibilidad nítida de la fotografía */
   background: 
     radial-gradient(circle at 75% 25%, rgba(42, 14, 22, 0.12) 0%, rgba(20, 8, 12, 0.65) 100%),
     linear-gradient(90deg, rgba(35, 12, 18, 0.72) 0%, rgba(45, 16, 23, 0.50) 50%, rgba(30, 10, 15, 0.28) 100%);
@@ -82,7 +85,9 @@ body {
   justify-content: space-between;
   width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
   padding: 40px 5vw 26px;
+  box-sizing: border-box;
 }
 
 .contenedor-principal {
@@ -488,7 +493,8 @@ h1 em {
 ========================================= */
 @media (max-width: 980px) {
   .lienzo {
-    padding: 24px 16px 20px;
+    min-height: auto;
+    padding: 24px 16px calc(28px + env(safe-area-inset-bottom, 0px));
     justify-content: flex-start;
   }
 
@@ -504,7 +510,6 @@ h1 em {
   }
 
   .velo {
-    /* Degradé suave para móvil: deja visible la foto arriba y protege la lectura abajo */
     background: linear-gradient(
       180deg, 
       rgba(42, 20, 25, 0.15) 0%, 
