@@ -2,14 +2,14 @@
 
 :root {
   --vino: #4e1824;
-  --vino-profundo: #2a0e16;
+  --vino-profundo: #1b070c;
   --coral: #e86d4b;
   --crema: #fff6e9;
   --tinta: #30221f;
   --oro: #e6b64c;
   --oro-suave: #f4c66b;
   --borde-suave: rgba(255, 246, 233, 0.18);
-  --panel-bg: rgba(38, 14, 20, 0.55);
+  --panel-bg: rgba(38, 14, 20, 0.72);
 }
 
 * {
@@ -17,71 +17,48 @@
 }
 
 html {
-  width: 100%;
-  min-height: 100%;
   margin: 0;
-  overflow-x: hidden;
-  background: var(--vino-profundo);
-  overscroll-behavior-y: none;
+  background-color: var(--vino-profundo);
+  overflow-x: clip;
 }
 
 body {
   position: relative;
-  width: 100%;
-  min-height: 100%;
   margin: 0;
-  background: transparent;
+  min-height: 100%;
+  background-color: var(--vino-profundo);
   color: var(--crema);
   font-family: 'DM Sans', sans-serif;
   line-height: 1.5;
-  overscroll-behavior-y: none;
+  overflow-x: clip;
 }
 
-/* =========================================
-   FONDO Y VELO EDITORIAL
-========================================= */
+/* Escritorio: fondo fotográfico fijo sin repintado al final */
 .foto {
   position: fixed;
   z-index: -2;
   inset: 0;
-  width: 100vw;
-  height: 100svh;
-  min-height: 100%;
-  background-color: var(--vino-profundo);
-  background-image: url("virgencita calle.jpg");
-  background-position: center 30%;
-  background-size: cover;
-  background-repeat: no-repeat;
+  background: url("virgencita calle.jpg") center 30% / cover no-repeat;
   pointer-events: none;
-  backface-visibility: hidden;
 }
 
 .velo {
   position: fixed;
   z-index: -1;
   inset: 0;
-  width: 100vw;
-  height: 100svh;
-  min-height: 100%;
   background:
     radial-gradient(circle at 75% 25%, rgba(42, 14, 22, 0.12) 0%, rgba(20, 8, 12, 0.65) 100%),
     linear-gradient(90deg, rgba(35, 12, 18, 0.72) 0%, rgba(45, 16, 23, 0.50) 50%, rgba(30, 10, 15, 0.28) 100%);
   pointer-events: none;
-  backface-visibility: hidden;
 }
 
-/* =========================================
-   ESTRUCTURA DE PANTALLA COMPLETA
-========================================= */
 .lienzo {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   width: 100%;
   min-height: 100vh;
-  min-height: 100dvh;
   padding: 40px 5vw 26px;
-  box-sizing: border-box;
 }
 
 .contenedor-principal {
@@ -92,12 +69,8 @@ body {
   width: 100%;
   max-width: 1380px;
   margin: auto;
-  animation: aparecer 0.8s ease-out both;
 }
 
-/* =========================================
-   COLUMNA IZQUIERDA: INFORMACIÓN Y TEXTO
-========================================= */
 .columna-info {
   display: flex;
   flex-direction: column;
@@ -172,7 +145,6 @@ h1 em {
   font-weight: 700;
 }
 
-/* Institucional */
 .institucional {
   display: flex;
   flex-direction: column;
@@ -191,18 +163,15 @@ h1 em {
   border-radius: 6px;
   color: rgba(255, 246, 233, 0.92);
   text-decoration: none;
-  background: rgba(38, 14, 20, 0.45);
+  background: rgba(38, 14, 20, 0.6);
   border: 1px solid var(--borde-suave);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .item-institucional:hover {
-  background: rgba(45, 16, 23, 0.75);
+  background: rgba(45, 16, 23, 0.85);
   border-color: rgba(230, 182, 76, 0.5);
   color: #ffd27a;
-  transform: translateX(4px);
 }
 
 .item-icono {
@@ -232,12 +201,8 @@ h1 em {
 
 .destello-santa {
   color: #ffd27a;
-  animation: destello 3s ease-in-out infinite;
 }
 
-/* =========================================
-   COLUMNA DERECHA: PANEL DE ACCIONES
-========================================= */
 .columna-acciones {
   display: flex;
   justify-content: center;
@@ -252,8 +217,6 @@ h1 em {
   border: 1px solid rgba(255, 246, 233, 0.24);
   border-radius: 12px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 
 .panel-titulo {
@@ -283,14 +246,12 @@ h1 em {
   border-radius: 8px;
   color: var(--crema);
   text-decoration: none;
-  transition: all 0.22s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .boton:hover,
 .boton:focus-visible {
-  transform: translateY(-2px);
   border-color: var(--oro);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
   outline: none;
 }
 
@@ -302,7 +263,6 @@ h1 em {
   background: rgba(255, 246, 233, 0.22);
 }
 
-/* Enlace discreto a YouTube */
 .fila-youtube {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -314,7 +274,7 @@ h1 em {
   gap: 8px;
   min-height: 42px;
   padding: 8px 12px;
-  background: rgba(26, 10, 15, 0.55);
+  background: rgba(26, 10, 15, 0.72);
   border-color: rgba(255, 246, 233, 0.24);
   font-size: 11.5px;
   font-weight: 500;
@@ -323,7 +283,7 @@ h1 em {
 
 .boton-youtube:hover,
 .boton-youtube:focus-visible {
-  background: rgba(58, 18, 28, 0.85);
+  background: rgba(58, 18, 28, 0.9);
   border-color: var(--oro-suave);
   color: var(--oro-suave);
 }
@@ -347,12 +307,12 @@ h1 em {
 }
 
 .boton-voluntario {
-  background: rgba(109, 36, 53, 0.85);
+  background: rgba(109, 36, 53, 0.88);
   border-color: rgba(232, 109, 75, 0.4);
 }
 
 .boton-voluntario:hover {
-  background: rgba(135, 42, 64, 0.95);
+  background: rgba(135, 42, 64, 0.96);
   border-color: var(--coral);
 }
 
@@ -395,7 +355,6 @@ h1 em {
   font-size: 16px;
 }
 
-/* Donaciones */
 .titulo-donaciones {
   display: flex;
   align-items: center;
@@ -439,9 +398,6 @@ h1 em {
   height: 28px;
 }
 
-/* =========================================
-   PIE UNIFICADO (Información y Botón JC)
-========================================= */
 .pie-unificado {
   display: flex;
   align-items: center;
@@ -474,7 +430,7 @@ h1 em {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: rgba(30, 10, 15, 0.55);
+  background: rgba(30, 10, 15, 0.72);
   border: 1px solid rgba(230, 182, 76, 0.4);
   color: var(--oro-suave);
   font-family: 'Playfair Display', Georgia, serif;
@@ -482,42 +438,21 @@ h1 em {
   font-weight: 700;
   line-height: 1;
   text-decoration: none;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  transition: all 0.22s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .boton-jc:hover {
   background: var(--oro);
   color: #2a0e16;
   border-color: var(--oro);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
-/* =========================================
-   ANIMACIONES
-========================================= */
-@keyframes aparecer {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes destello {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.7; }
-}
-
-/* =========================================
-   RESPONSIVE: CELULARES Y TABLETS
-========================================= */
 @media (max-width: 980px) {
+  .foto,
+  .velo {
+    display: none;
+  }
+
   .lienzo {
     min-height: auto;
     padding: 24px 16px calc(28px + env(safe-area-inset-bottom, 0px));
@@ -531,18 +466,10 @@ h1 em {
     margin: 0;
   }
 
-  .foto {
-    display: none;
-  }
-
-  .velo {
-    background: #1b070c;
-  }
-
   .panel-acciones {
     max-width: 100%;
     padding: 20px 16px;
-    background: rgba(38, 14, 20, 0.55);
+    background: rgba(38, 14, 20, 0.82);
     border-radius: 8px;
   }
 
@@ -591,13 +518,5 @@ h1 em {
     width: 26px;
     height: 26px;
     font-size: 10px;
-  }
-}
-
-/* Accesibilidad */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
   }
 }
